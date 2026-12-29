@@ -2,44 +2,95 @@
   "name": "client",
   "private": true,
   "devDependencies": {
-    "autoprefixer-core": "^5.2.1",
-    "grunt": "^0.4.5",
-    "grunt-angular-templates": "^0.5.7",
+    "@lodder/grunt-postcss": "^3.1.1",
+    "autoprefixer": "^10.4.21",
+    "grunt": "^1.6.3",
     "grunt-concurrent": "^1.0.0",
-    "grunt-contrib-clean": "^0.6.0",
-    "grunt-contrib-compass": "^1.0.0",
-    "grunt-contrib-concat": "^0.5.0",
-    "grunt-contrib-connect": "^0.9.0",
-    "grunt-contrib-copy": "^0.7.0",
-    "grunt-contrib-cssmin": "^1.0.2",
     "grunt-connect-proxy": "^0.2.0",
-    "grunt-contrib-htmlmin": "^0.4.0",
-    "grunt-contrib-imagemin": "^1.0.0",
-    "grunt-contrib-jshint": "^0.11.0",
-    "grunt-contrib-uglify": "^0.7.0",
-    "grunt-contrib-watch": "^0.6.1",
+    "grunt-contrib-clean": "^2.0.1",
+    "grunt-contrib-compass": "^1.1.1",
+    "grunt-contrib-concat": "^0.5.0",
+    "grunt-contrib-connect": "^5.0.1",
+    "grunt-contrib-copy": "^1.0.0",
+    "grunt-contrib-cssmin": "^5.0.0",
+    "grunt-contrib-jshint": "^3.2.0",
+    "grunt-contrib-uglify": "^5.2.2",
+    "grunt-contrib-watch": "^1.1.0",
     "grunt-filerev": "^2.1.2",
     "grunt-google-cdn": "^0.4.3",
-    "grunt-jscs": "^1.8.0",
+    "grunt-jscs": "^3.0.1",
     "grunt-newer": "^1.1.0",
-    "grunt-ng-annotate": "^0.9.2",
-    "grunt-postcss": "^0.5.5",
-    "grunt-svgmin": "^2.0.0",
-    "grunt-usemin": "^3.0.0",
-    "grunt-wiredep": "^2.0.0",
+    "grunt-ng-annotate": "^4.0.0",
+    "grunt-svgmin": "^7.0.0",
+    "grunt-usemin": "^3.1.1",
+    "grunt-wiredep": "^3.0.1",
+    "html-minifier-next": "^9.1.4",
     "jasmine-core": "^2.8.0",
-    "jit-grunt": "^0.9.1",
+    "jit-grunt": "^0.10.0",
+    "jsdom": "^29.1.1",
     "jshint-stylish": "^1.0.0",
-    "karma": "^1.7.1",
+    "karma": "^6.4.4",
     "karma-jasmine": "^1.1.1",
-    "karma-phantomjs-launcher": "^1.0.4",
-    "phantomjs-prebuilt": "^2.1.16",
+    "karma-jsdom-launcher": "^23.0.0",
+    "lodash": "^4.18.1",
+    "postcss": "^8.5.6",
+    "serve-static": "^1.16.2",
+    "sharp": "^0.35.5",
     "time-grunt": "^1.0.0"
   },
   "engines": {
-    "node": ">=0.10.0"
+    "node": ">=22.13.0"
   },
   "scripts": {
     "test": "karma start test/karma.conf.js"
+  },
+  "overrides": {
+    "css-select": "^7.0.0",
+    "css-what": "^8.1.0",
+    "domutils": "^4.1.2",
+    "lodash": "$lodash",
+    "bin-version-check": {
+      "semver": "^5.7.3"
+    },
+    "cdnjs-cdn-data": {
+      "semver": "^5.7.3"
+    },
+    "find-versions": {
+      "semver-regex": "^3.1.4"
+    },
+    "globule": {
+      "minimatch": "^3.1.5"
+    },
+    "grunt-connect-proxy": {
+      "grunt": "$grunt",
+      "http-proxy": "^1.18.1"
+    },
+    "grunt-contrib-compass": {
+      "tmp": "^0.2.7"
+    },
+    "grunt-google-cdn": {
+      "google-cdn": "^1.1.0"
+    },
+    "jscs": {
+      "js-yaml": "^3.15.2",
+      "minimatch": "^3.1.5",
+      "pathval": "^1.1.1",
+      "xmlbuilder": "^15.1.1"
+    },
+    "jshint": {
+      "minimatch": "^3.1.5"
+    },
+    "meow": {
+      "trim-newlines": "^3.0.1"
+    },
+    "nomnom": {
+      "underscore": "^1.13.8"
+    },
+    "optimist": {
+      "minimist": "^0.2.4"
+    },
+    "vow-fs": {
+      "uuid": "^11.1.1"
+    }
   }
 }

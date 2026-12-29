@@ -7,6 +7,13 @@
 // use this if you want to recursively match all subfolders:
 // 'test/spec/**/*.js'
 
+// grunt-usemin and jscs still call two names that lodash 4 renamed
+var _ = require('lodash');
+_.contains = _.includes;
+_.pluck = _.map;
+
+var serveStatic = require('serve-static');
+
 module.exports = function (grunt) {
 
   // Time how long tasks take. Can help when optimizing build times
@@ -15,9 +22,11 @@ module.exports = function (grunt) {
   // Automatically load required Grunt tasks
   require('jit-grunt')(grunt, {
     useminPrepare: 'grunt-usemin',
-    ngtemplates: 'grunt-angular-templates',
     cdnify: 'grunt-google-cdn',
-    configureProxies: 'grunt-connect-proxy' // <-- ADD HERE
+    configureProxies: 'grunt-connect-proxy', // <-- ADD HERE
+    postcss: '@lodder/grunt-postcss'
+  })({
+    customTasksDir: 'tasks' // htmlmin, imagemin and ngtemplates
   });
 
   // Configurable paths for the application
@@ -89,16 +98,16 @@ module.exports = function (grunt) {
           middleware: function (connect) {
             return [
               require('grunt-connect-proxy/lib/utils').proxyRequest, // <-- HERE
-              connect.static('.tmp'),
+              serveStatic('.tmp'),
               connect().use(
                 '/bower_components',
-                connect.static('./bower_components')
+                serveStatic('./bower_components')
               ),
               connect().use(
                 '/app/styles',
-                connect.static('./app/styles')
+                serveStatic('./app/styles')
               ),
-              connect.static(appConfig.app)
+              serveStatic(appConfig.app)
             ];
           }
         }
@@ -108,13 +117,13 @@ module.exports = function (grunt) {
           port: 9001,
           middleware: function (connect) {
             return [
-              connect.static('.tmp'),
-              connect.static('test'),
+              serveStatic('.tmp'),
+              serveStatic('test'),
               connect().use(
                 '/bower_components',
-                connect.static('./bower_components')
+                serveStatic('./bower_components')
               ),
-              connect.static(appConfig.app)
+              serveStatic(appConfig.app)
             ];
           }
         }
@@ -150,8 +159,7 @@ module.exports = function (grunt) {
     // Make sure code styles are up to par
     jscs: {
       options: {
-        config: '.jscsrc',
-        verbose: true
+        config: '.jscsrc'
       },
       all: {
         src: [
@@ -186,7 +194,7 @@ module.exports = function (grunt) {
     postcss: {
       options: {
         processors: [
-          require('autoprefixer-core')({browsers: ['last 1 version']})
+          require('autoprefixer')({overrideBrowserslist: ['last 1 version']})
         ]
       },
       server: {
@@ -341,6 +349,15 @@ module.exports = function (grunt) {
     //   dist: {}
     // },
 
+    // The files are plain scripts, not ES modules: keep 'use strict' and globals
+    uglify: {
+      options: {
+        compress: {module: false},
+        output: {module: false},
+        parse: {module: false}
+      }
+    },
+
     imagemin: {
       dist: {
         files: [{
@@ -368,8 +385,7 @@ module.exports = function (grunt) {
         options: {
           collapseWhitespace: true,
           conservativeCollapse: true,
-          collapseBooleanAttributes: true,
-          removeCommentsFromCDATA: true
+          collapseBooleanAttributes: true
         },
         files: [{
           expand: true,

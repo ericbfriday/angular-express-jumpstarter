@@ -51,15 +51,15 @@ module.exports = function(config) {
     // - Firefox
     // - Opera
     // - Safari (only Mac)
-    // - PhantomJS
+    // - jsdom
     // - IE (only Windows)
     browsers: [
-      'PhantomJS'
+      'jsdom'
     ],
 
     // Which plugins to enable
     plugins: [
-      'karma-phantomjs-launcher',
+      'karma-jsdom-launcher',
       'karma-jasmine'
     ],
 
